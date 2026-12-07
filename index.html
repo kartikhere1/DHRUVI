@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little surprise for Dhruvi 💗</title>
+<style>
+  :root { --pink:#ff5f9e; --deep:#8e285d; --cream:#fff8fb; }
+  * { box-sizing:border-box }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+    font-family: Georgia, "Times New Roman", serif; color:#54243d;
+    background: radial-gradient(circle at 20% 10%, #fff 0, transparent 35%),
+                linear-gradient(135deg,#ffe2ee,#f8d8ff 55%,#fff0d9);
+    overflow-x:hidden;
+  }
+  .card {
+    width:min(620px,100%); text-align:center; padding:clamp(25px,6vw,48px);
+    border:1px solid #ffffffc9; border-radius:28px; background:#ffffffd9;
+    box-shadow:0 22px 70px #a83c7040; position:relative; z-index:1;
+  }
+  .eyebrow { letter-spacing:.18em; text-transform:uppercase; font:700 11px Arial,sans-serif; color:#b34b7b }
+  h1 { font-size:clamp(2rem,7vw,3.5rem); line-height:1.05; margin:14px 0; color:var(--deep) }
+  p { font-size:1.08rem; line-height:1.6 }
+  .heart { font-size:2rem; animation:pulse 1.2s infinite }
+  @keyframes pulse { 50% { transform:scale(1.18) } }
+  label { display:block; margin:24px 0 8px; font:700 14px Arial,sans-serif }
+  input {
+    width:min(280px,100%); padding:13px 14px; border:1px solid #e8a8c5;
+    border-radius:12px; font:16px Arial,sans-serif; color:#54243d; background:white;
+  }
+  button {
+    display:block; margin:16px auto 0; border:0; border-radius:999px;
+    padding:14px 26px; background:linear-gradient(90deg,#ff5f9e,#c15bd8);
+    color:white; font:700 15px Arial,sans-serif; cursor:pointer;
+    box-shadow:0 8px 20px #d64c9250;
+  }
+  button:hover { transform:translateY(-1px) }
+  #error { min-height:24px; color:#b42358; font:14px Arial,sans-serif }
+  #surprise { display:none }
+  #surprise.show { display:block; animation:appear 1s ease both }
+  @keyframes appear { from { opacity:0; transform:translateY(18px) } to {opacity:1;transform:none} }
+  .cake { font-size:clamp(4rem,16vw,7rem); margin:8px 0; animation:bob 2s ease-in-out infinite }
+  @keyframes bob { 50% { transform:translateY(-8px) rotate(2deg) } }
+  .message { font-size:clamp(1.25rem,4vw,1.8rem); color:#922b61; font-weight:bold }
+  .small { font:13px/1.5 Arial,sans-serif; color:#90647a }
+  .confetti { position:fixed; top:-20px; z-index:0; animation:fall linear forwards; pointer-events:none }
+  @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:.2 } }
+  .hidden { display:none }
+
+  .letter-area { margin-top:24px; }
+  .envelope-button {
+    background:transparent; box-shadow:none; padding:0; margin:10px auto 0;
+    display:block; width:min(270px,100%); color:inherit;
+  }
+  .envelope {
+    position:relative; height:155px; border-radius:12px;
+    background:linear-gradient(145deg,#ffc5dc,#f49ac1);
+    box-shadow:0 12px 25px #b84c8050; overflow:hidden;
+    display:grid; place-items:center;
+  }
+  .envelope:before {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(35deg,transparent 49%,#f8a9c9 50%) left bottom/50% 100% no-repeat,
+               linear-gradient(-35deg,transparent 49%,#f8b4d0 50%) right bottom/50% 100% no-repeat;
+  }
+  .envelope-flap {
+    position:absolute; left:0; top:0; width:100%; height:58%;
+    background:#ffe0ec; clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top; transition:transform .8s ease; z-index:2;
+  }
+  .seal {
+    position:relative; z-index:3; width:43px; height:43px; border-radius:50%;
+    display:grid; place-items:center; color:white; background:#c94d83;
+    box-shadow:0 3px 10px #92365b55; font-size:21px;
+  }
+  .envelope.open .envelope-flap { transform:rotateX(180deg); }
+  .envelope.open .seal { opacity:0; transition:opacity .25s; }
+  #birthdayLetter {
+    display:none; margin:22px auto 0; padding:25px 21px; max-width:470px;
+    text-align:left; background:#fffaf2; border:1px solid #f1d9c8;
+    border-radius:8px; box-shadow:0 12px 30px #8f4b6320;
+    color:#70465a; animation:appear 1s ease both;
+  }
+  #birthdayLetter.show { display:block; }
+  #birthdayLetter h2 { text-align:center; color:#a52d65; margin:0 0 16px; }
+  #birthdayLetter p { font-size:1rem; line-height:1.7; }
+  #birthdayLetter .signoff { text-align:right; color:#a52d65; font-style:italic; }
+
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="gate">
+    <div class="eyebrow">a tiny birthday mission</div>
+    <div class="heart">💗</div>
+    <h1>One little question, Dhruvi…</h1>
+    <p>Before your surprise can begin, enter your date of birth.</p>
+    <label for="dob">Your date of birth</label>
+    <input id="dob" type="date" autocomplete="bday">
+    <button id="unlock">Unlock my surprise ✨</button>
+    <div id="error" role="status" aria-live="polite"></div>
+    <p class="small">Psst… this is just between us. 🤫</p>
+  </div>
+
+  <section id="surprise" aria-live="polite">
+    <div class="eyebrow">surprise unlocked</div>
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday, Dhruvi!</h1>
+    <p class="message">Happy birthday to you… 🎶</p>
+    <p id="thanks">Thank you for being so nice, kind and helpful. You make the little things brighter, and I'm really glad to know you. 💗</p>
+    <p class="message">Have the loveliest year ahead!</p>
+    <button id="singAgain">Play it again 🎵</button>
+    <p class="small">Turn your sound on for your birthday tune.</p>
+
+    <div class="letter-area">
+      <p class="message">One last little surprise… 💌</p>
+      <p>There's a letter waiting just for you.</p>
+      <button class="envelope-button" id="openLetter" aria-label="Open your birthday letter">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="seal">♥</div>
+        </div>
+        <span style="display:block;margin-top:10px;font:700 14px Arial,sans-serif;color:#a52d65">Tap the envelope to open</span>
+      </button>
+      <article id="birthdayLetter">
+        <h2>Dear Dhruvi, ❤️</h2>
+        <p>Happiest Birthday! 🎂</p>
+        <p>I just wanted to take a moment to say thank you for being such a nice, kind and helpful person.</p>
+        <p>I hope you always keep smiling, achieve everything you dream of and never lose the amazing person you are.</p>
+        <p>May your life be filled with happiness, beautiful memories and endless reasons to smile.</p>
+        <p>And remember, today is all about YOU! So enjoy every second of it.</p>
+        <p><strong>Happy Birthday once again! 💗</strong></p>
+        <p class="signoff">With lots of good wishes,<br>Kartik</p>
+      </article>
+    </div>
+  </section>
+</main>
+<script>
+/*
+  IMPORTANT: Set Dhruvi's actual date of birth below in YYYY-MM-DD format.
+  Example: const CORRECT_DOB = "2002-04-19";
+*/
+const CORRECT_DOB = "2006-12-10";
+
+const gate = document.getElementById("gate");
+const surprise = document.getElementById("surprise");
+const dob = document.getElementById("dob");
+const error = document.getElementById("error");
+let audioContext;
+
+document.getElementById("unlock").addEventListener("click", () => {
+  if (CORRECT_DOB === "YYYY-MM-DD") {
+    error.textContent = "The surprise is nearly ready — add her date of birth in the code first!";
+    return;
+  }
+  if (dob.value === CORRECT_DOB) {
+    gate.classList.add("hidden");
+    surprise.classList.add("show");
+    makeConfetti();
+    playBirthdayTune();
+  } else {
+    error.textContent = "Hmm, that's not quite it. Try again! 💌";
+  }
+});
+
+document.getElementById("singAgain").addEventListener("click", playBirthdayTune);
+
+function makeConfetti() {
+  const bits = ["💗","✨","🌸","🎉","💕"];
+  for (let i=0; i<34; i++) {
+    const el = document.createElement("span");
+    el.className = "confetti";
+    el.textContent = bits[Math.floor(Math.random()*bits.length)];
+    el.style.left = Math.random()*100 + "vw";
+    el.style.animationDuration = (4+Math.random()*4) + "s";
+    el.style.animationDelay = Math.random()*2 + "s";
+    el.style.fontSize = (14+Math.random()*18) + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 9500);
+  }
+}
+
+// A browser-generated birthday melody followed by a spoken thank-you.
+// Browsers require a user gesture before audio can play.
+async function playBirthdayTune() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    audioContext = audioContext || new AudioCtx();
+    await audioContext.resume();
+
+    // Happy Birthday melody (simple synthesized notes).
+    const melody = [
+      [392,.32],[392,.18],[440,.5],[392,.5],[523,.5],[494,.9],
+      [392,.32],[392,.18],[440,.5],[392,.5],[587,.5],[523,.9],
+      [392,.32],[392,.18],[784,.5],[659,.5],[523,.5],[494,.5],[440,.9],
+      [698,.32],[698,.18],[659,.5],[523,.5],[587,.5],[523,1.0]
+    ];
+    let t = audioContext.currentTime + .12;
+    melody.forEach(([freq,duration]) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(.0001,t);
+      gain.gain.exponentialRampToValueAtTime(.16,t+.025);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+duration*.88);
+      osc.connect(gain); gain.connect(audioContext.destination);
+      osc.start(t); osc.stop(t+duration);
+      t += duration + .035;
+    });
+
+    const totalMs = melody.reduce((sum,n)=>sum+n[1]+.035,0)*1000 + 450;
+    setTimeout(() => {
+      if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+        const line = new SpeechSynthesisUtterance(
+          "Happy birthday to you, Dhruvi! Thank you for being so nice and helpful. Hope your day is full of love, laughter and lovely surprises!"
+        );
+        line.rate = .88;
+        line.pitch = 1.18;
+        line.volume = 1;
+        speechSynthesis.speak(line);
+      }
+    }, totalMs);
+  } catch (e) {
+    error.textContent = "Tap Play it again and allow sound in your browser.";
+  }
+}
+
+document.getElementById("openLetter").addEventListener("click", () => {
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("birthdayLetter");
+  envelope.classList.add("open");
+  setTimeout(() => {
+    letter.classList.add("show");
+    document.getElementById("openLetter").querySelector("span").textContent = "Your letter is open 💗";
+    letter.scrollIntoView({behavior:"smooth", block:"center"});
+  }, 650);
+});
+
+</script>
+</body>
+</html>
